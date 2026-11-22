@@ -1,6 +1,6 @@
 {:paths ["src" "resources"]
  :deps
- {org.clojure/clojure {:mvn/version "1.12.6"}
+ {org.clojure/clojure {:mvn/version "1.12.7"}
   com.github.clj-easy/graal-build-time {:mvn/version "1.0.6"}}
 
  :aliases
