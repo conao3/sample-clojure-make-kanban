@@ -1,4 +1,12 @@
-# sample-clojure-make-kanban
+<p align="center"><img src="docs/assets/banner.png" alt="sample-clojure-make-kanban: A sample kanban board app built with Clojure and ClojureScript" width="880"></p>
+
+<p align="center"><strong>A sample kanban board app built with Clojure and ClojureScript</strong></p>
+
+<p align="center"><a href="https://github.com/conao3/sample-clojure-make-kanban/actions/workflows/ci.yml"><img src="https://github.com/conao3/sample-clojure-make-kanban/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a> <a href="https://github.com/conao3/sample-clojure-make-kanban/stargazers"><img src="https://img.shields.io/github/stars/conao3/sample-clojure-make-kanban?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#tech-stack">Tech Stack</a> | <a href="#getting-started">Getting Started</a> | <a href="#project-structure">Project Structure</a> | <a href="#license">License</a></p>
+
+<h1>sample-clojure-make-kanban</h1>
 
 A sample Kanban board application built with Clojure and ClojureScript. This project demonstrates building a full-stack web application with a GraphQL API and reactive frontend.
 
