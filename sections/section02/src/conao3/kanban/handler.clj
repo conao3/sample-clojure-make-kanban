@@ -25,7 +25,9 @@
            field-keyword (keyword field-key)]
        (assoc-in acc [:objects type-keyword :fields field-keyword :resolve]
                  (fn [context args parent]
-                   (resolver-fn context (c.util/walk-update-keys args csk/->kebab-case) parent)))))
+                   (c.util/walk-update-keys
+                    (resolver-fn context (c.util/walk-update-keys args csk/->kebab-case) parent)
+                    csk/->camelCase)))))
    schema
    resolvers))
 
