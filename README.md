@@ -59,6 +59,10 @@ Start the system from the REPL:
 (dev/go)
 ```
 
+<img src="images/kanban-board.png" width="840" alt="Kanban board of section02 with a task form and the Todo, Doing, and Done columns">
+
+The section02 board, captured with sample data.
+
 ### Running Tests
 
 ```bash
