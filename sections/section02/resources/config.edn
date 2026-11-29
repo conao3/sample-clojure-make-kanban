@@ -6,4 +6,4 @@
       :user #or [#env DB_USER "kanban"]
       :password #or [#env DB_PASSWORD "kanban"]}
 
- :server {:port #or [#env PORT 8090]}}
+ :server {:port #long #or [#env PORT 8090]}}
