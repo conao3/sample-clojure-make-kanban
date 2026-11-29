@@ -39,9 +39,12 @@ This repository contains a step-by-step tutorial for building a kanban board fro
 ## Requirements
 
 - [Nix](https://nixos.org/) with flakes enabled (recommended)
-- Or manually: JDK 25+, Clojure CLI, Node.js 26+, pnpm
+- Or manually: JDK 25+, Clojure CLI, Node.js 26+, pnpm, [sqldef](https://github.com/sqldef/sqldef) (`psqldef`)
+- [Docker](https://www.docker.com/) with Compose, for PostgreSQL
 
 ## Getting Started
+
+Start each section below from the repository root.
 
 ### Using Nix
 
@@ -49,11 +52,42 @@ This repository contains a step-by-step tutorial for building a kanban board fro
 nix develop
 ```
 
-This provides all required development tools including GraalVM, Clojure, Node.js, and pnpm.
+This provides all required development tools including GraalVM, Clojure, Node.js, pnpm, and sqldef.
+
+### Preparing PostgreSQL
+
+section02 stores its tasks in PostgreSQL. Start it on port 15432 and wait until it accepts connections:
+
+```bash
+cd sections/section02
+docker compose up -d
+until docker compose exec postgres pg_isready -h localhost -U kanban; do sleep 1; done
+```
+
+The container comes with the `kanban` database. Create `kanban_test` for the tests, then apply `schema.sql` to both databases:
+
+```bash
+docker compose exec postgres createdb -U kanban kanban_test
+make db-migrate
+```
+
+`docker compose down` stops PostgreSQL and keeps the data. Add `-v` to delete the data too.
+
+To connect to another PostgreSQL server, apply `schema.sql` there and set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` for the application.
+
+### Building the Frontend
+
+Install the npm packages and build the bundle into `resources-dev/public/dist/js`:
+
+```bash
+cd sections/section02
+pnpm install --frozen-lockfile
+clojure -M:dev -m figwheel.main -bo dev
+```
 
 ### Running the Application
 
-Navigate to a section directory and start the REPL:
+Start the REPL in the section directory:
 
 ```bash
 cd sections/section02
@@ -67,11 +101,27 @@ Start the system from the REPL:
 (dev/go)
 ```
 
+Open http://localhost:8090/index.html to see the board. The GraphQL API is at `/api/graphql`:
+
+```bash
+curl http://localhost:8090/api/graphql \
+  -H 'Content-Type: application/json' \
+  -d '{"query": "{ tasks { id taskId title status createdAt updatedAt } }"}'
+```
+
+Set `PORT` when starting the REPL to listen on a port other than 8090:
+
+```bash
+PORT=8091 clj -M:dev:nrepl:repl
+```
+
 <img src="images/kanban-board.png" width="840" alt="Kanban board of section02 with a task form and the Todo, Doing, and Done columns">
 
 The section02 board, captured with sample data.
 
 ### Running Tests
+
+The section02 tests use the `kanban_test` database from [Preparing PostgreSQL](#preparing-postgresql).
 
 ```bash
 cd sections/section02
