@@ -155,4 +155,4 @@ sections/
 
 ## License
 
-See LICENSE file for details.
+See [LICENSE](LICENSE) for details.
